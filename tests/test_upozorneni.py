@@ -1,5 +1,5 @@
 """Testy scripts/upozorneni.py: výpočty (stejné případy jako Node – tests/cases.json), pravidla rozesílání,
-celý běh proti falešnému Supabase a SMTP a bezpečnost SMTP (vzor kalibrace). Spuštění: python -m unittest discover -s tests -p "test_*.py"
+celý běh proti falešnému Supabase a SMTP a bezpečnost SMTP (vzor sesterská pracovní appka). Spuštění: python -m unittest discover -s tests -p "test_*.py"
 """
 import importlib.util
 import json
@@ -336,7 +336,7 @@ class Beh(unittest.TestCase):
 
     def test_odesilatel_z_from_prihlaseni_z_user(self):
         import os
-        os.environ['OPRAVNENI_SMTP_USER'] = 'upozor'           # Exchange: jméno bez domény
+        os.environ['OPRAVNENI_SMTP_USER'] = 'upozor'           # pracovní schránka: jméno bez domény
         os.environ['OPRAVNENI_SMTP_FROM'] = 'upozorneni@firma.cz'
         U.main([])
         self.assertTrue(all(o['login'] == 'upozor' and o['msg']['From'] == 'upozorneni@firma.cz' for o in self.odeslane))
@@ -409,7 +409,7 @@ class TvarHostu(unittest.TestCase):
 
 
 class FalesnySMTP:
-    """Lokální SMTP server (skutečný socket a TLS) pro test skutečného smtplib ve skriptu (převzato z kalibrace).
+    """Lokální SMTP server (skutečný socket a TLS) pro test skutečného smtplib ve skriptu (převzato ze sesterské pracovní appky).
     rezim: 'bez_starttls', 'starttls_454', 'starttls_rozbity', 'tls' (řádné TLS s certifikátem)."""
 
     def __init__(self, rezim, cert=None, klic=None):

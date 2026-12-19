@@ -84,7 +84,7 @@ Jen názvy – hodnoty zadává správce, nikdy nepatří do repa:
 | `OPRAVNENI_NOTIFY_TOKEN` | náhodný token skriptu (jeho SHA-256 je v `opravneni.tajne.token_hash`) |
 | `OPRAVNENI_SMTP_HOST` | SMTP server pracovní schránky |
 | `OPRAVNENI_SMTP_PORT` | 587 (STARTTLS) nebo 465 (SSL) |
-| `OPRAVNENI_SMTP_USER` | přihlašovací jméno pracovní schránky (u Exchange jméno bez domény) |
+| `OPRAVNENI_SMTP_USER` | přihlašovací jméno pracovní schránky (u pracovní schránky jméno bez domény) |
 | `OPRAVNENI_SMTP_FROM` | adresa odesílatele = e-mail pracovní schránky; když chybí, použije se `OPRAVNENI_SMTP_USER` (jen pokud je to e-mail) |
 | `OPRAVNENI_SMTP_PASSWORD` | heslo / heslo aplikace pracovní schránky |
 

@@ -6,7 +6,7 @@
 -- Podklad: skutečný výstup sql/000_pruzkum.sql (2026-11-16). Ověřeno lokálně: tests/sql.test.mjs (PGlite).
 -- Běží v jedné transakci. Spouští se přes konektor Supabase jako migrace `opravneni_001_init`.
 --
--- Data nejsou „po uživatelích“ (jako v kalibraci), ale společná pro firmu:
+-- Data nejsou „po uživatelích“ (jako v sesterské pracovní appce), ale společná pro firmu:
 --   správce (tabulka uzivatele, role 'spravce') čte a zapisuje vše,
 --   technik (role 'technik' + vazba na záznam v technici) jen ČTE svoje oprávnění a doklady a katalog.
 -- Obojí navíc vyžaduje aktivní profil s 'opravneni' v profily.aplikace (opravneni.smi()).

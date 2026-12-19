@@ -6,7 +6,7 @@
 
 1. `git pull` (pokud repo existuje), přečti `CLAUDE.md` a tento soubor `ZADANI.md`.
 2. Řiď se pravidly skillu **vyvoj-appky-zaklad** (principy, diagnostika, testy, ikony, Supabase ve sdíleném projektu, předávka mezi PC). Vzory a známé pasti pro Supabase, Edge Function a AI převezmi ze skillu hlasova-terenni-appka-supabase (výběr v sekci 9a).
-3. **Vzor:** appka Kalibrace (`C:\Projekty\kalibrace`, repo VM73/kalibrace) – stejný princip semaforu, upozornění a uložených protokolů. Převezmi co nejvíc hotového kódu a vzorů, nic tam neměň.
+3. **Vzor:** sesterská pracovní appka (cesta a repo v `../opravneni-interni/INTERNI.md`) – stejný princip semaforu, upozornění a uložených protokolů. Převezmi co nejvíc hotového kódu a vzorů, nic tam neměň.
 4. **Začni otázkami** – jedno kolo, max 4, jen k bodům v sekci 13 „Otevřené body“ (vše ostatní je rozhodnuto). Pak napiš blok „Zadání:“ (2–4 řádky vč. kritéria hotovo) a stav po etapách (sekce 11).
 5. Akce navenek (založení repa/organizace, push, migrace ve sdíleném Supabase, secrets) vždy potvrzuje Vladan.
 

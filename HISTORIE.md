@@ -4,6 +4,10 @@
 
 ## Uzavřené body z CLAUDE.md (2026-12-19)
 
+- Otevřený bod 9 – uzavřen 2026-12-19 (neutrální názvy v `README.md`, `ZADANI.md`, `scripts/upozorneni.py`, komentáři `sql/001_init.sql` a `tests/test_upozorneni.py`; originály v `../opravneni-interni/INTERNI.md`, historie gitu se nepřepisuje):
+
+  9. Název sesterské appky a poštovního systému zůstává v `ZADANI.md`, `scripts/upozorneni.py`, `sql/001_init.sql`, `tests/test_upozorneni.py` (úklid 2026-12-19 řešil jen CLAUDE.md a HISTORIE.md).
+
 - Otevřený bod 8 – splněn úklidem 2026-12-19 (skutečný název a cesta v `../opravneni-interni/INTERNI.md`):
 
   8. **Další krok – při nejbližší úpravě appky (rozhodnutí Vladana 22. 11.):** v tomto souboru nahradit název druhé pracovní appky (dnes v úvodu u „Vzor:“, v rozhodnutí 2 o SMTP, v otevřeném bodu 3 a v etapě 1 u portu testovacího serveru) neutrálním textem „druhá pracovní appka ve stejné organizaci“; cestu ke vzoru přesunout do `../opravneni-interni/INTERNI.md`. Historii gitu nepřepisovat. Před commitem zkontrolovat `git grep` na název v celém pracovním stromu.

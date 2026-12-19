@@ -74,10 +74,9 @@ Appka běží na https://vm73-prace.github.io/opravneni/ (verze 10, funkce `opra
    - Pozor: technik s vyplněným e-mailem dostane při nejbližším denním běhu (6:17) e-mail „vstup“ ke všem svým položkám k řešení (např. Mandík 23. 11.).
    - Známá drobnost: smazání technika s propojeným účtem v `uzivatele` selže (`uzivatele_check` vs. `ON DELETE SET NULL`) – dnes se netýká (žádný technik nemá účet).
 2. **Import 11 dokladů ze skenů z 18. 11.** – podklady v souboru `import-skeny` mimo repo (nepřidávat do gitu); nahrát přes appku (Vyčíst AI → kontrola → Uložit).
-3. **Kontrola veřejného repa sesterské pracovní appky** na citlivé údaje (stejný postup jako u opravneni 18. 11.: pracovní strom + celá historie + logy Actions) – samostatný úkol; název repa v `../opravneni-interni/INTERNI.md`.
+3. **Kontrola veřejného repa sesterské pracovní appky** na citlivé údaje (stejný postup jako u opravneni 18. 11.: pracovní strom + celá historie + logy Actions) – samostatný úkol; název repa v `../opravneni-interni/INTERNI.md`. **Kontrola provedena 19. 12., čeká vyřízení žádosti na GitHub o odstranění 24 starých commitů** (ověřit 404 u starého commitu – zkrácený hash a číslo žádosti v `../opravneni-interni/INTERNI.md`).
 4. ~~AI – vydavatel jen název firmy~~ – uzavřeno 2026-11-18 (funkce v5), viz `HISTORIE.md`.
 5. **Katalog druhů:** Vladan zkontroluje lhůty a popisy druhů (AI je používá při výběru druhu).
 6. **Flaky timeout w1280 supabase.spec při plném běhu na pomalém PC** (18. 11.: `page.goto` 20 s v testu „správce: přihlášení … odhlášení“ při `npm test`; samostatně 3× po sobě prošel, sada s `?debug=1` 222/222) – zatím neopravováno; pokud se bude opakovat, zvýšit timeout / omezit workers.
 7. Později: vlastní doména (původ do `POVOLENE_PUVODY` + nasadit funkci), hlídat platnost certifikátu SMTP serveru (datum v `INTERNI.md`).
 8. **Neověřeno (verze 10, dělá Vladan):** skutečný účet – přihlásit PC i iPhone → na PC Odhlásit → iPhone po znovuotevření zůstává přihlášený, PC po F5 ne; totéž na PC s blokujícím antivirem; WebKit na iPhonu.
-9. Název sesterské appky a poštovního systému zůstává v `ZADANI.md`, `scripts/upozorneni.py`, `sql/001_init.sql`, `tests/test_upozorneni.py` (úklid 2026-12-19 řešil jen CLAUDE.md a HISTORIE.md).

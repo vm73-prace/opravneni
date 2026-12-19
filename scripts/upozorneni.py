@@ -21,7 +21,7 @@ Použití:
 Proměnné prostředí (GitHub Secrets): OPRAVNENI_SUPABASE_URL, OPRAVNENI_SUPABASE_PUBLISHABLE_KEY, OPRAVNENI_NOTIFY_TOKEN,
   pro odeslání OPRAVNENI_SMTP_HOST, OPRAVNENI_SMTP_PORT (465 = SSL, jinak STARTTLS), OPRAVNENI_SMTP_USER, OPRAVNENI_SMTP_PASSWORD.
   Odesílatel = OPRAVNENI_SMTP_FROM (adresa schránky); když chybí, OPRAVNENI_SMTP_USER – jen pokud je to e-mailová adresa
-  (Exchange se přihlašuje jménem bez domény, adresa odesílatele ale musí být e-mail, jinak 501 5.1.7 Invalid address).
+  (pracovní schránka se přihlašuje jménem bez domény, adresa odesílatele ale musí být e-mail, jinak 501 5.1.7 Invalid address).
   Volitelně OPRAVNENI_APP_URL (odkaz v patičce e-mailu).
 Výpis neobsahuje jména, e-maily ani čísla dokladů (repo bude veřejné) – jen počty a pořadí příjemců.
 """
@@ -349,7 +349,7 @@ def sonda_smtp():
 def posli(prijemce, predmet_, telo):
     """Odešle z pracovní schránky; port 465 = SMTP přes SSL, jinak (587) povinně STARTTLS.
 
-    Bezpečnost (ověřeno testy proti lokálnímu SMTP serveru v tests/test_upozorneni.py, vzor kalibrace):
+    Bezpečnost (ověřeno testy proti lokálnímu SMTP serveru v tests/test_upozorneni.py, vzor sesterská pracovní appka):
       - certifikát i jméno serveru se ověřují (ssl.create_default_context, nic se nevypíná);
         pozor: starttls bez parametru context certifikát NEověřuje, proto se context předává vždy,
       - když STARTTLS chybí, server ho odmítne nebo selže TLS handshake, skončí chybou –
@@ -357,7 +357,7 @@ def posli(prijemce, predmet_, telo):
     """
     host, port, user = env('OPRAVNENI_SMTP_HOST'), int(env('OPRAVNENI_SMTP_PORT')), env('OPRAVNENI_SMTP_USER')
     msg = EmailMessage()
-    msg['From'] = odesilatel()  # přihlašuje se USER, odesílá se z FROM (u Exchange se liší)
+    msg['From'] = odesilatel()  # přihlašuje se USER, odesílá se z FROM (u pracovní schránky se liší)
     msg['To'] = prijemce
     msg['Subject'] = predmet_
     msg.set_content(telo)
@@ -417,7 +417,7 @@ def main(argv):
         return
     zaznamy, chyby = [], 0
     chyba_hostu = kontrola_hostu(os.environ.get('OPRAVNENI_SMTP_HOST', ''))
-    if not chyba_hostu and '@' not in odesilatel():  # Exchange: USER je jméno bez domény → odesílatel z FROM
+    if not chyba_hostu and '@' not in odesilatel():  # pracovní schránka: USER je jméno bez domény → odesílatel z FROM
         chyba_od = ('odesílatel není e-mailová adresa (OPRAVNENI_SMTP_USER je přihlašovací jméno) – '
                     'nastav secret OPRAVNENI_SMTP_FROM na adresu schránky')
         log('CHYBA', chyba_od, '|', popis_smtp_nastaveni())
